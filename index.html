@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Что сегодня?</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main>
+        <h1>Что сегодня?</h1>
+
+        <section class="archive">
+            <h2>Архив сообщений</h2>
+            <div id="messages">
+                <p class="loading">Загрузка...</p>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        fetch('messages.json')
+            .then(response => {
+                if (!response.ok) throw new Error('Ошибка загрузки');
+                return response.json();
+            })
+            .then(messages => {
+                const container = document.getElementById('messages');
+                container.replaceChildren();
+
+                if (messages.length === 0) {
+                    const empty = document.createElement('p');
+                    empty.className = 'empty';
+                    empty.textContent = 'Сообщений пока нет.';
+                    container.appendChild(empty);
+                    return;
+                }
+
+                messages.forEach(message => {
+                    const entry = document.createElement('article');
+                    entry.className = 'message';
+
+                    const date = document.createElement('time');
+                    date.textContent = message.date;
+
+                    const text = document.createElement('p');
+                    text.textContent = message.text;
+
+                    entry.append(date, text);
+                    container.appendChild(entry);
+                });
+            })
+            .catch(() => {
+                document.getElementById('messages').textContent =
+                    'Не удалось загрузить архив.';
+            });
+    </script>
+
+</body>
+</html>
