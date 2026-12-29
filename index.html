@@ -20,7 +20,9 @@
     </main>
 
     <script>
-        fetch('messages.json')
+       fetch('messages.json?v=' + Date.now(), {
+    cache: 'no-store'
+})
             .then(response => {
                 if (!response.ok) throw new Error('Ошибка загрузки');
                 return response.json();
